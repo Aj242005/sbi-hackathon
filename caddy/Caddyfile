@@ -1,0 +1,29 @@
+# ===== Project SANJOG — Caddyfile =====
+# Caddy provides automatic HTTPS via Let's Encrypt
+# Replace {$DOMAIN} with your DuckDNS subdomain in .env
+
+{$DOMAIN} {
+	# Reverse proxy to FastAPI backend
+	reverse_proxy backend:8000 {
+		# Disable buffering for SSE streaming support
+		flush_interval -1
+	}
+
+	# Security headers
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		X-XSS-Protection "1; mode=block"
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Enable compression
+	encode gzip zstd
+
+	# Logging
+	log {
+		output stdout
+		format console
+	}
+}

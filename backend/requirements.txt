@@ -1,0 +1,41 @@
+# ===== Project SANJOG — Backend Dependencies =====
+
+# --- Web Framework ---
+fastapi>=0.115.0,<0.116.0
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.18
+sse-starlette>=2.3.0
+
+# --- Database (PostgreSQL async) ---
+sqlalchemy[asyncio]>=2.0.40
+asyncpg>=0.30.0
+psycopg2-binary>=2.9.0
+
+# --- Redis ---
+redis[hiredis]>=6.1.0
+
+# --- ChromaDB ---
+chromadb==0.5.23
+
+# --- LLM & Agent Framework ---
+langchain>=0.3.20
+langchain-google-genai>=2.1.0
+langgraph>=0.4.0
+google-genai>=1.16.0
+
+# --- Auth ---
+pyjwt>=2.10.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.2.0
+
+# --- Configuration ---
+pydantic>=2.11.0
+pydantic-settings>=2.9.0
+python-dotenv>=1.1.0
+
+# --- Data Seeding ---
+faker>=37.0.0
+
+# --- Utilities ---
+httpx>=0.28.0
+orjson>=3.10.0
